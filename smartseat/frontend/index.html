@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartSeat demo · Aurelia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/aurelia.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="mono">A</div><div><h1>Aurelia</h1><p class="muted">Cucina Italiana · Pune · <span class="conn" id="conn"><i></i><span>Connecting…</span></span></p></div></div>
+  <nav class="tabs" aria-label="Pages"><a href="/reserve.html">Reserve</a><a href="/wait.html">Live wait</a><a href="/desk.html">Reception desk</a><a href="/index.html">Demo hub</a></nav>
+</header>
+<style>
+.hub{max-width:1100px;margin:0 auto;padding:32px max(3vw,16px) 48px}
+.hub h2{font-size:clamp(32px,5vw,46px);margin-bottom:8px}
+.hub>p{color:var(--muted);max-width:60ch;margin:0 0 24px}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.cards a{display:block;padding:22px;text-decoration:none;color:inherit}
+.cards a:hover{border-color:var(--gold)}
+.cards h3{font-size:26px;margin-bottom:6px}.cards p{margin:0;color:var(--muted);font-size:14px}
+.cards .k{font-size:12px;font-weight:600;color:var(--goldink);margin-bottom:10px}
+.lan{margin-top:24px;padding:16px 18px;font-size:14px}
+.lan code{font-size:15px;font-weight:600;color:var(--goldink)}
+.steps{margin:24px 0 0;padding-left:20px;display:grid;gap:6px;font-size:14px}
+</style>
+<main class="hub">
+  <h2>SmartSeat demo</h2>
+  <p>Open the guest pages on a phone and the reception desk on the laptop. Everything runs on this computer and updates live between devices.</p>
+  <div class="cards">
+    <a class="card" href="/reserve.html"><p class="k">Guest</p><h3>Reserve a table</h3><p>Pick a time, then a table in the 3D dining room.</p></a>
+    <a class="card" href="/wait.html"><p class="k">Guest</p><h3>Live wait</h3><p>See tonight's walk-in wait and the best time to leave home.</p></a>
+    <a class="card" href="/desk.html"><p class="k">Staff</p><h3>Reception desk</h3><p>Floor, holds, queue, timeline and the AI host notes.</p></a>
+  </div>
+  <div class="card lan" id="lan">Looking up this computer's address…</div>
+  <ol class="steps">
+    <li>On the desk, note the AI host card and the walk-in queue.</li>
+    <li>On a phone, reserve T3 for 9:30 tonight. Watch it appear on the desk.</li>
+    <li>On the phone's Live wait page, choose 20 min away and join the queue.</li>
+    <li>On the desk, cancel Kapoor's 8:30 booking. The queue gets an opportunity to seat Sharma.</li>
+    <li>Press +15 min a few times to see holds, late guests and no-shows. Reset demo when done.</li>
+  </ol>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/js/common.js"></script>
+<script>
+markNav();live(()=>{});
+api('/meta').then(m=>{const u=m.lan_urls||[];$('lan').innerHTML=u.length?`On a phone on the same Wi-Fi, open <code>${esc(u[0])}/reserve.html</code> or <code>${esc(u[0])}/wait.html</code>.`:'Open these pages from another device using this computer\'s IP address and port 5000.'}).catch(failed);
+</script>
+</body>
+</html>

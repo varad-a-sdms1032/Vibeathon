@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserve a table · Aurelia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/aurelia.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="mono">A</div><div><h1>Aurelia</h1><p class="muted">Cucina Italiana · Pune · <span class="conn" id="conn"><i></i><span>Connecting…</span></span></p></div></div>
+  <nav class="tabs" aria-label="Pages"><a href="/reserve.html">Reserve</a><a href="/wait.html">Live wait</a><a href="/desk.html">Reception desk</a><a href="/index.html">Demo hub</a></nav>
+</header>
+<main class="wrap single">
+<section id="guest" class="card gpanel" aria-label="Reserve a table">
+  <div class="gh"><h2>Reserve a table</h2><p class="muted">Choose your evening, then your table.</p></div>
+  <div id="g-form">
+    <div class="step">
+      <p class="lbl">Guests <span id="g-partynote"></span></p>
+      <div class="stepper"><button id="g-minus" aria-label="Fewer guests">−</button><output id="g-party">2 guests</output><button id="g-plus" aria-label="More guests">+</button></div>
+    </div>
+    <div id="g-big" class="big7" hidden>For 7 or more guests we arrange the room for you. Please call us at <span class="nw" id="g-phoneno"></span>.</div>
+    <div id="g-main">
+      <div class="step"><p class="lbl">Date</p><div class="chips" id="g-days"></div></div>
+      <div class="step"><p class="lbl">Time <span>Dinner 7:00 – 10:00 PM</span></p><div class="slots" id="g-slots"></div><p class="hint" id="g-slothint"></p></div>
+      <div class="step">
+        <p class="lbl">Your table <span>Tap a table · drag to turn the room</span></p>
+        <div class="mapbox"><div class="vt" data-for="g"><button data-m="3d" aria-pressed="true">3D</button><button data-m="top" aria-pressed="false">Top</button><button data-m="plan" aria-pressed="false">Plan</button></div><div class="stage" id="g-stage"></div><div class="plan" id="g-plan" hidden></div></div>
+        <div class="legend"><span><i style="border-color:var(--sage)"></i>Open</span><span><i style="border-color:var(--gold);background:var(--goldsoft)"></i>Your pick</span><span><i style="border-color:var(--line);background:var(--line)"></i>Reserved</span><span><i style="border-color:var(--line);border-style:dashed"></i>Not suited to your party</span></div>
+        <div class="selbox empty" id="g-sel">Pick a time to see which tables are open.</div>
+      </div>
+      <form class="f" id="g-details" novalidate>
+        <div class="two"><label>Name<input id="g-name" autocomplete="name" placeholder="Riya Deshmukh"></label><label>Phone<input id="g-phone" type="tel" autocomplete="tel" placeholder="98220 12345"></label></div>
+        <label>Occasion<select id="g-occ"><option value="">None</option><option>Birthday</option><option>Anniversary</option><option>Business dinner</option><option>Date night</option></select></label>
+        <label>Note for the host<textarea id="g-note" placeholder="Allergies, high chair, a quiet corner…"></textarea></label>
+        <button class="cta" id="g-submit" type="submit" disabled>Choose a time and table</button>
+        <p class="err" id="g-err" role="alert"></p>
+      </form>
+    </div>
+  </div>
+  <div id="g-done" class="done" hidden></div>
+</section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/vendor/three.min.js"></script>
+<script src="/vendor/OrbitControls.js"></script>
+<script src="/js/floor3d.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/reserve.js"></script>
+</body>
+</html>

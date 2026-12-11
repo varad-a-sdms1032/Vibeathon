@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reception desk · Aurelia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/aurelia.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="mono">A</div><div><h1>Aurelia</h1><p class="muted">Cucina Italiana · Pune · <span class="conn" id="conn"><i></i><span>Connecting…</span></span></p></div></div>
+  <nav class="tabs" aria-label="Pages"><a href="/reserve.html">Reserve</a><a href="/wait.html">Live wait</a><a href="/desk.html">Reception desk</a><a href="/index.html">Demo hub</a></nav>
+</header>
+<main class="wrap">
+<section id="desk" aria-label="Reception desk">
+  <div class="dhead">
+    <div><h2>Reception desk</h2><p class="sample">Demo data for a fictional restaurant. Updates live from the Reserve and Live wait pages.</p></div>
+    <div class="clock"><span class="t" id="d-clock"></span><button class="pill" id="d-step">+15 min</button><button class="pill" id="d-reset">Reset demo</button></div>
+  </div>
+  <div class="kpis" id="d-kpis"></div>
+  <div class="dgrid">
+    <div class="card panel">
+      <h3>Floor now</h3>
+      <div class="mapbox"><div class="vt" data-for="d"><button data-m="3d" aria-pressed="true">3D</button><button data-m="top" aria-pressed="false">Top</button><button data-m="plan" aria-pressed="false">Plan</button></div><div class="stage" id="d-stage"></div><div class="plan" id="d-plan" hidden></div></div>
+      <div class="legend"><span><i style="border-color:var(--sage)"></i>Free</span><span><i style="border-color:var(--terra);background:var(--terrasoft)"></i>Seated</span><span><i style="border-color:var(--gold);background:var(--goldsoft)"></i>Held for booking</span><span><i style="border-color:var(--lav);border-style:dashed"></i>Being reset</span><span><i style="border-color:var(--wine)"></i>Guest late</span></div>
+      <p id="d-detail" class="muted">Tap a table for details. Drag to turn the room.</p>
+    </div>
+    <div style="display:grid;gap:18px;align-content:start">
+      <div class="card panel ai" id="d-ai"></div>
+      <div class="card panel"><h3>Walk-in queue</h3><div class="up" id="d-queue"></div></div>
+    </div>
+  </div>
+  <div class="dgrid">
+    <div class="card panel"><h3>Tonight's book</h3><div class="scroll"><div class="tl" id="d-tl"></div></div></div>
+    <div class="card panel"><h3>Coming up</h3><div class="up" id="d-up"></div></div>
+  </div>
+  <div class="card panel"><h3>Activity</h3><div class="feed" id="d-feed"></div></div>
+</section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/vendor/three.min.js"></script>
+<script src="/vendor/OrbitControls.js"></script>
+<script src="/js/floor3d.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/desk.js"></script>
+</body>
+</html>

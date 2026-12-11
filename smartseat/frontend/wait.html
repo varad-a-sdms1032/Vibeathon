@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live wait · Aurelia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/aurelia.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="mono">A</div><div><h1>Aurelia</h1><p class="muted">Cucina Italiana · Pune · <span class="conn" id="conn"><i></i><span>Connecting…</span></span></p></div></div>
+  <nav class="tabs" aria-label="Pages"><a href="/reserve.html">Reserve</a><a href="/wait.html">Live wait</a><a href="/desk.html">Reception desk</a><a href="/index.html">Demo hub</a></nav>
+</header>
+<main class="wrap single">
+<section id="wait" class="card gpanel" aria-label="Live wait">
+  <div class="gh"><h2>Thinking of walking in?</h2><p class="muted">See tonight's wait before you leave home.</p><span class="live"><i></i><span id="w-live">Live</span></span></div>
+  <div class="step"><p class="lbl">Guests</p><div class="stepper"><button id="w-minus" aria-label="Fewer guests">−</button><output id="w-party">2 guests</output><button id="w-plus" aria-label="More guests">+</button></div></div>
+  <div class="now"><p>If you arrived right now</p><b id="w-now">…</b><p id="w-ahead"></p></div>
+  <div class="step"><p class="lbl">How far away are you? <span>Travel time to Aurelia</span></p><div class="chips" id="w-travel"></div></div>
+  <div class="best" id="w-best"></div>
+  <div class="step">
+    <p class="lbl">Expected wait by arrival time <span>Tap a bar to plan around it</span></p>
+    <div class="fc" id="w-fc" role="list"></div>
+    <div class="fkey"><span><i style="background:color-mix(in srgb,var(--sage) 55%,var(--card))"></i>Under 15 min</span><span><i style="background:color-mix(in srgb,var(--gold) 55%,var(--card))"></i>15–35 min</span><span><i style="background:color-mix(in srgb,var(--terra) 70%,var(--card))"></i>Longer</span><span><i style="border:1px solid var(--line);background:repeating-linear-gradient(45deg,var(--line) 0 2px,transparent 2px 4px)"></i>Too soon to get here</span></div>
+    <p class="hint">Estimates use tonight's bookings, tables in use and the parties already in the queue. Walk-ins who haven't joined yet can add a few minutes.</p>
+  </div>
+  <div id="w-join"></div>
+</section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/js/common.js"></script>
+<script src="/js/wait.js"></script>
+</body>
+</html>
